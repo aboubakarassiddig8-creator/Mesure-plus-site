@@ -9,6 +9,8 @@ export const APK_URL = "/telechargements/mesure-plus-1.1.2-arm64.apk";
 export const WEB_APP_URL = "https://app.mesureplus.com";
 export const WHATSAPP_URL = "https://wa.me/237699386130";
 export const SITE_URL = "https://mesureplus.com";
+/** Espace des influenceurs (web app séparée, décision 15 du programme d'affiliation). */
+export const INFLUENCER_SPACE_URL = "https://influenceur.mesureplus.com";
 
 /** Real app screens, rendered from the Flutter widgets (390 × 844 logical px). */
 export const SCREENS = {
@@ -132,10 +134,28 @@ const fr = {
   footer: {
     tagline: "Fait pour les couturiers d’Afrique francophone.",
     colTitle: "Navigation",
-    links: ["Fonctionnalités", "Tarif", "Contact WhatsApp", "Confidentialité"],
+    links: ["Fonctionnalités", "Tarif", "Contact WhatsApp", "Confidentialité", "Espace influenceur"],
     legal: "© 2026 Mesure Plus",
   },
   mobile: { cta: "Télécharger gratuitement", web: "Utiliser Mesure Plus" },
+  referral: {
+    eyebrow: "Invitation",
+    title: "On t’a offert un code promo Mesure Plus",
+    titleNoCode: "Découvre Mesure Plus",
+    sub: "L’appli qui remplace ton cahier de couture : clients, mesures, commandes et reste à payer.",
+    codeLabel: "Ton code",
+    copy: "Copier le code",
+    copied: "Code copié",
+    copyFailed: "Appuie longuement sur le code pour le copier",
+    howTitle: "Comment profiter du code",
+    steps: [
+      "Installe Mesure Plus avec un des boutons ci-dessous.",
+      "Crée ton compte : c’est gratuit jusqu’à 2 clients.",
+      "Au moment de payer ton abonnement (écran Abonnement), tape ce code dans le champ « Code promo ».",
+    ],
+    note: "La réduction est calculée au moment du paiement, selon les conditions du code.",
+    back: "Retour à l’accueil",
+  },
 };
 
 export type Content = typeof fr;
@@ -252,13 +272,44 @@ const en: Content = {
   footer: {
     tagline: "Made for tailors across French-speaking Africa.",
     colTitle: "Navigation",
-    links: ["Features", "Pricing", "WhatsApp Contact", "Privacy"],
+    links: ["Features", "Pricing", "WhatsApp Contact", "Privacy", "Influencer area"],
     legal: "© 2026 Mesure Plus",
   },
   mobile: { cta: "Download for free", web: "Use Mesure Plus" },
+  referral: {
+    eyebrow: "Invitation",
+    title: "You’ve been given a Mesure Plus promo code",
+    titleNoCode: "Discover Mesure Plus",
+    sub: "The app that replaces your sewing notebook: clients, measurements, orders and balance due.",
+    codeLabel: "Your code",
+    copy: "Copy the code",
+    copied: "Code copied",
+    copyFailed: "Press and hold the code to copy it",
+    howTitle: "How to use the code",
+    steps: [
+      "Install Mesure Plus with one of the buttons below.",
+      "Create your account: it’s free up to 2 clients.",
+      "When you pay for your subscription (Subscription screen), type this code in the “Promo code” field.",
+    ],
+    note: "The discount is calculated at payment time, according to the code’s terms.",
+    back: "Back to home",
+  },
 };
 
 export const content: Record<Lang, Content> = { fr, en };
 
 /** Footer link targets: labels change with the language, destinations do not. */
-export const FOOTER_HREFS = ["#features", "#pricing", WHATSAPP_URL, "#"];
+export const FOOTER_HREFS = ["#features", "#pricing", WHATSAPP_URL, "#", INFLUENCER_SPACE_URL];
+
+/**
+ * Code promo lu dans le lien de parrainage (`/parrainage?code=…`, décision 7).
+ * Gardé seulement s'il a la forme d'un code (A-Z, 0-9, 4 à 20 caractères,
+ * comme `promo_codes.code`) ; sinon null. Aucune vérification auprès du
+ * serveur : le code n'est contrôlé qu'au paiement, dans l'app.
+ */
+export function referralCodeFrom(search: string): string | null {
+  const raw = new URLSearchParams(search).get("code");
+  if (!raw) return null;
+  const code = raw.trim().toUpperCase();
+  return /^[A-Z0-9]{4,20}$/.test(code) ? code : null;
+}
