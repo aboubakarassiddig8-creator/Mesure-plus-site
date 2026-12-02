@@ -40,7 +40,7 @@ const privacyFr: LegalDoc = {
     {
       title: "Qui est responsable de vos données",
       blocks: [
-        "Mesure Plus est édité par [À COMPLÉTER : nom ou raison sociale de l’éditeur, forme juridique, numéros RCCM / NIU s’ils existent, adresse postale].",
+        "Mesure Plus est édité par Hadi Mins, particulier (sans société enregistrée), Ngaoundéré, Cameroun.",
         "Il y a deux cas différents :",
         [
           "Les données de votre compte (adresse email, nom de l’atelier, abonnement, paiements) : Mesure Plus en est responsable.",
@@ -175,8 +175,8 @@ const privacyFr: LegalDoc = {
       blocks: [
         [
           "Support WhatsApp : +237 678 30 54 19 ou +237 655 37 02 62.",
-          "Email : [À COMPLÉTER : adresse email de contact pour les données personnelles].",
-          "Courrier : [À COMPLÉTER : adresse postale].",
+          "Email : hadimin367@gmail.com.",
+          "Courrier : Ngaoundéré, Cameroun [À COMPLÉTER : adresse postale complète].",
         ],
       ],
     },
@@ -193,7 +193,7 @@ const termsFr: LegalDoc = {
   sections: [
     {
       title: "Qui édite Mesure Plus",
-      blocks: ["Mesure Plus est édité par [À COMPLÉTER : nom ou raison sociale de l’éditeur, forme juridique, numéros RCCM / NIU s’ils existent, adresse postale]."],
+      blocks: ["Mesure Plus est édité par Hadi Mins, particulier (sans société enregistrée), Ngaoundéré, Cameroun."],
     },
     {
       title: "Le service",
@@ -352,7 +352,7 @@ const termsFr: LegalDoc = {
     {
       title: "Propriété intellectuelle",
       blocks: [
-        "L’application, le site, le nom et le logo Mesure Plus appartiennent à [À COMPLÉTER : titulaire des droits]. Vous recevez le droit d’utiliser l’application pour votre activité, sans pouvoir la copier, la revendre ni la modifier.",
+        "L’application, le site, le nom et le logo Mesure Plus appartiennent à Hadi Mins. Vous recevez le droit d’utiliser l’application pour votre activité, sans pouvoir la copier, la revendre ni la modifier.",
       ],
     },
     {
@@ -378,8 +378,8 @@ const termsFr: LegalDoc = {
       blocks: [
         [
           "Support WhatsApp : +237 678 30 54 19 ou +237 655 37 02 62.",
-          "Email : [À COMPLÉTER : adresse email de contact].",
-          "Courrier : [À COMPLÉTER : adresse postale].",
+          "Email : hadimin367@gmail.com.",
+          "Courrier : Ngaoundéré, Cameroun [À COMPLÉTER : adresse postale complète].",
         ],
       ],
     },
@@ -417,7 +417,7 @@ const privacyEn: LegalDoc = {
     {
       title: "Who is responsible for your data",
       blocks: [
-        "Mesure Plus is published by [TO COMPLETE: name or company name of the publisher, legal form, RCCM / NIU numbers if any, postal address].",
+        "Mesure Plus is published by Hadi Mins, an individual (no registered company), Ngaoundéré, Cameroon.",
         "There are two different cases:",
         [
           "Your account data (email address, workshop name, subscription, payments): Mesure Plus is responsible for it.",
@@ -552,8 +552,8 @@ const privacyEn: LegalDoc = {
       blocks: [
         [
           "WhatsApp support: +237 678 30 54 19 or +237 655 37 02 62.",
-          "Email: [TO COMPLETE: contact email address for personal data].",
-          "Mail: [TO COMPLETE: postal address].",
+          "Email: hadimin367@gmail.com.",
+          "Mail: Ngaoundéré, Cameroon [TO COMPLETE: full postal address].",
         ],
       ],
     },
@@ -570,7 +570,7 @@ const termsEn: LegalDoc = {
   sections: [
     {
       title: "Who publishes Mesure Plus",
-      blocks: ["Mesure Plus is published by [TO COMPLETE: name or company name of the publisher, legal form, RCCM / NIU numbers if any, postal address]."],
+      blocks: ["Mesure Plus is published by Hadi Mins, an individual (no registered company), Ngaoundéré, Cameroon."],
     },
     {
       title: "The service",
@@ -729,7 +729,7 @@ const termsEn: LegalDoc = {
     {
       title: "Intellectual property",
       blocks: [
-        "The app, the website, and the Mesure Plus name and logo belong to [TO COMPLETE: rights holder]. You receive the right to use the app for your business, without copying, reselling or modifying it.",
+        "The app, the website, and the Mesure Plus name and logo belong to Hadi Mins. You receive the right to use the app for your business, without copying, reselling or modifying it.",
       ],
     },
     {
@@ -755,8 +755,8 @@ const termsEn: LegalDoc = {
       blocks: [
         [
           "WhatsApp support: +237 678 30 54 19 or +237 655 37 02 62.",
-          "Email: [TO COMPLETE: contact email address].",
-          "Mail: [TO COMPLETE: postal address].",
+          "Email: hadimin367@gmail.com.",
+          "Mail: Ngaoundéré, Cameroon [TO COMPLETE: full postal address].",
         ],
       ],
     },
