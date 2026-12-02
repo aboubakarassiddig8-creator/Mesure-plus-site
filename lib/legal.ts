@@ -157,7 +157,7 @@ const privacyFr: LegalDoc = {
         "Nous gardons seulement :",
         [
           "la trace des paiements, que la loi nous oblige à conserver (obligation comptable) ;",
-          "une empreinte illisible de votre adresse email, avec le nombre de clients déjà créés et le fait d’avoir déjà payé. Elle sert uniquement à empêcher de retrouver le palier gratuit ou l’offre de Bienvenue en recréant un compte avec la même adresse email.",
+          "une empreinte illisible de votre adresse email, avec le nombre de clients déjà créés et le fait d’avoir déjà payé. Elle sert uniquement à empêcher de retrouver le palier gratuit ou l’offre de Bienvenue en recréant un compte avec la même adresse email. Elle est effacée 3 ans après la suppression du compte.",
         ],
         "Après 30 jours, la suppression est définitive : pensez à garder ce dont vous avez besoin avant de la demander. La période d’abonnement restante n’est pas remboursée.",
       ],
@@ -539,7 +539,7 @@ const privacyEn: LegalDoc = {
         "We only keep:",
         [
           "payment records, which the law requires us to keep (accounting obligation);",
-          "an unreadable fingerprint of your email address, with the number of clients already created and whether you have already paid. It is only used to prevent getting the free tier or the Welcome offer again by creating a new account with the same email address.",
+          "an unreadable fingerprint of your email address, with the number of clients already created and whether you have already paid. It is only used to prevent getting the free tier or the Welcome offer again by creating a new account with the same email address. It is deleted 3 years after the account is deleted.",
         ],
         "After 30 days, deletion is permanent: keep what you need before asking for it. The remaining subscription period is not refunded.",
       ],
