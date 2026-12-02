@@ -1,3 +1,5 @@
+import { PRIVACY_PATH, TERMS_PATH } from "@/lib/legal";
+
 // All page copy lives here, in section order. Texts are taken word for word
 // from the previous site's FR/EN dictionaries (app.js); only the structure
 // changed. The fake testimonials were removed on purpose.
@@ -135,7 +137,7 @@ const fr = {
   footer: {
     tagline: "Fait pour les couturiers d’Afrique francophone.",
     colTitle: "Navigation",
-    links: ["Fonctionnalités", "Tarif", "Contact WhatsApp", "Confidentialité", "Espace influenceur"],
+    links: ["Fonctionnalités", "Tarif", "Contact WhatsApp", "Confidentialité", "Conditions d’utilisation", "Espace influenceur"],
     legal: "© 2026 Mesure Plus",
   },
   mobile: { cta: "Télécharger gratuitement", web: "Utiliser Mesure Plus" },
@@ -274,7 +276,7 @@ const en: Content = {
   footer: {
     tagline: "Made for tailors across French-speaking Africa.",
     colTitle: "Navigation",
-    links: ["Features", "Pricing", "WhatsApp Contact", "Privacy", "Influencer area"],
+    links: ["Features", "Pricing", "WhatsApp Contact", "Privacy", "Terms of use", "Influencer area"],
     legal: "© 2026 Mesure Plus",
   },
   mobile: { cta: "Download for free", web: "Use Mesure Plus" },
@@ -301,7 +303,7 @@ const en: Content = {
 export const content: Record<Lang, Content> = { fr, en };
 
 /** Footer link targets: labels change with the language, destinations do not. */
-export const FOOTER_HREFS = ["#features", "#pricing", WHATSAPP_URL, "#", INFLUENCER_SPACE_URL];
+export const FOOTER_HREFS = ["#features", "#pricing", WHATSAPP_URL, PRIVACY_PATH, TERMS_PATH, INFLUENCER_SPACE_URL];
 
 /**
  * Code promo lu dans le lien de parrainage (`/parrainage?code=…`, décision 7).
