@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LegalFooter } from "@/components/legal";
 import { ReferralCard } from "@/components/referral";
 
 // Page du lien de parrainage (programme d'affiliation, décision 7) : affiche
@@ -12,5 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ReferralCard />;
+  return (
+    <>
+      <ReferralCard />
+      <LegalFooter />
+    </>
+  );
 }
