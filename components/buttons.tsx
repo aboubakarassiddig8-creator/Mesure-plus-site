@@ -2,8 +2,8 @@
 
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
-import { AndroidIcon, DownloadIcon, MonitorIcon, PhoneIcon } from "@/components/icons";
-import { APK_URL, WEB_APP_URL } from "@/lib/content";
+import { AndroidIcon, ArrowRightIcon, DownloadIcon, MonitorIcon, PhoneIcon, WalletIcon } from "@/components/icons";
+import { AFFILIATE_SIGNUP_URL, APK_URL, WEB_APP_URL } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -89,5 +89,40 @@ export function PlatformButtons({ onBlue = false, id, className }: { onBlue?: bo
         </motion.a>
       ))}
     </div>
+  );
+}
+
+/**
+ * Big call to join the affiliate programme, shown at the top of the page.
+ * Opens the influencer space directly on the "Devenir influenceur" form.
+ */
+export function AffiliateButton({ className }: { className?: string }) {
+  const { t } = useLang();
+  const a = t.hero.affiliate;
+  return (
+    <motion.a
+      href={AFFILIATE_SIGNUP_URL}
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: "spring", stiffness: 420, damping: 26 }}
+      className={cn(
+        "group flex max-w-xl items-center gap-4 rounded-2xl bg-gradient-to-r from-[#b5361a] to-[#cf4f1c] p-4 text-white shadow-[0_16px_34px_-14px_#c8431f] sm:p-5",
+        className,
+      )}
+    >
+      <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/20 sm:size-14">
+        <WalletIcon size={28} />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col leading-tight">
+        <span className="text-xs font-semibold tracking-wide uppercase opacity-90">{a.badge}</span>
+        <span className="mt-0.5 text-lg font-bold sm:text-xl">{a.title}</span>
+        <span className="mt-1 text-sm leading-snug opacity-95">{a.desc}</span>
+      </span>
+      <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2.5 font-semibold text-[#c8431f] sm:inline-flex">
+        {a.cta}
+        <ArrowRightIcon size={18} className="transition-transform group-hover:translate-x-0.5" />
+      </span>
+      <ArrowRightIcon size={24} className="shrink-0 sm:hidden" />
+    </motion.a>
   );
 }

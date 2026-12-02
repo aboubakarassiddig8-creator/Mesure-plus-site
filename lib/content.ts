@@ -13,6 +13,8 @@ export const WHATSAPP_URL = "https://wa.me/237678305419";
 export const SITE_URL = "https://mesureplus.com";
 /** Espace des influenceurs (web app séparée, décision 15 du programme d'affiliation). */
 export const INFLUENCER_SPACE_URL = "https://influenceur.mesureplus.com";
+/** Gros bouton du haut de page : ouvre directement le formulaire « Devenir influenceur ». */
+export const AFFILIATE_SIGNUP_URL = `${INFLUENCER_SPACE_URL}/#inscription`;
 
 /** Real app screens, rendered from the Flutter widgets (390 × 844 logical px). */
 export const SCREENS = {
@@ -39,6 +41,12 @@ const fr = {
     title: { before: "Ne perds plus jamais les", em: "mesures", after: "de tes clients" },
     sub: "L'appli qui remplace ton cahier de couture. Clients, mesures, commandes et reste à payer — tout est rangé, sur ton téléphone comme sur ordinateur.",
     ctaFree: "Télécharger gratuitement",
+    affiliate: {
+      badge: "Programme d’affiliation",
+      title: "Gagne de l’argent avec Mesure Plus",
+      desc: "Recommande l’appli avec ton code promo et touche une commission sur les abonnements payés avec ton code.",
+      cta: "Je participe",
+    },
     reassure: ["Gratuit jusqu’à 2 clients", "Hors-ligne sur Android", "Sans carte bancaire"],
     phoneAlt: "Aperçu de l'application : fiche client avec ses mesures et le reste à payer",
     resteLabel: "Reste",
@@ -178,6 +186,12 @@ const en: Content = {
     title: { before: "Never lose your clients'", em: "measurements", after: "again" },
     sub: "The app that replaces your tailoring notebook. Clients, measurements, orders and balance due — all organized, on your phone and on your computer.",
     ctaFree: "Download for free",
+    affiliate: {
+      badge: "Affiliate program",
+      title: "Earn money with Mesure Plus",
+      desc: "Recommend the app with your promo code and earn a commission on subscriptions paid with your code.",
+      cta: "Join now",
+    },
     reassure: ["Free up to 2 clients", "Offline on Android", "No credit card"],
     phoneAlt: "App preview: client file with measurements and balance due",
     resteLabel: "Balance",

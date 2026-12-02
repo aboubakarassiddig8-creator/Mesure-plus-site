@@ -151,7 +151,7 @@ const privacyFr: LegalDoc = {
     {
       title: "Supprimer votre compte",
       blocks: [
-        "Vous pouvez supprimer votre compte depuis l’application (Réglages → « Supprimer mon compte »), ou en envoyant votre demande au support WhatsApp (+237 678 30 54 19 ou +237 655 37 02 62) ou par email, en indiquant l’adresse email du compte.",
+        "Vous pouvez supprimer votre compte depuis l’application (Réglages → « Supprimer mon compte »), dès que votre version le propose, ou en envoyant votre demande au support WhatsApp (+237 678 30 54 19 ou +237 655 37 02 62) ou par email, en indiquant l’adresse email du compte.",
         "Avant : le propriétaire d’un atelier qui a des membres doit d’abord les retirer de l’atelier ; un influenceur doit d’abord retirer sa cagnotte.",
         "Votre compte est désactivé tout de suite. Les données de votre atelier (clients, mesures, commandes, photos) sont effacées définitivement 30 jours plus tard. Pendant ces 30 jours, vous pouvez annuler la suppression en contactant le support.",
         "Nous gardons seulement :",
@@ -203,8 +203,8 @@ const termsFr: LegalDoc = {
         "Mesure Plus aide les couturiers et les ateliers à gérer leurs clients, les mesures, les commandes, les paiements des clients et les factures.",
         [
           "Sur Android, l’application fonctionne aussi sans internet ; vos données sont envoyées à nos serveurs dès que le réseau revient.",
-          "La version web (ordinateur, iPhone) demande une connexion internet.",
-          "Tant que des données n’ont pas été envoyées depuis votre téléphone, elles peuvent être perdues si le téléphone est perdu ou si les données de l’application sont effacées. Connectez-vous régulièrement.",
+          "La version web (ordinateur, iPhone) demande une connexion internet pour la première ouverture et pour envoyer vos données ; selon le navigateur, elle peut ensuite s’ouvrir sans internet.",
+          "Tant que des données n’ont pas été envoyées depuis votre appareil, elles peuvent être perdues si l’appareil est perdu ou si les données de l’application ou du navigateur sont effacées. Connectez-vous régulièrement.",
         ],
       ],
     },
@@ -533,7 +533,7 @@ const privacyEn: LegalDoc = {
     {
       title: "Deleting your account",
       blocks: [
-        "You can delete your account from the app (Settings → “Delete my account”), or by sending your request to WhatsApp support (+237 678 30 54 19 or +237 655 37 02 62) or by email, stating the account’s email address.",
+        "You can delete your account from the app (Settings → “Delete my account”), once your version offers it, or by sending your request to WhatsApp support (+237 678 30 54 19 or +237 655 37 02 62) or by email, stating the account’s email address.",
         "Before that: the owner of a workshop with members must first remove them from the workshop; an influencer must first withdraw their balance.",
         "Your account is deactivated immediately. Your workshop’s data (clients, measurements, orders, photos) is permanently erased 30 days later. During these 30 days, you can cancel the deletion by contacting support.",
         "We only keep:",
@@ -585,8 +585,8 @@ const termsEn: LegalDoc = {
         "Mesure Plus helps tailors and workshops manage their clients, measurements, orders, client payments and invoices.",
         [
           "On Android, the app also works without internet; your data is sent to our servers as soon as the network is back.",
-          "The web version (computer, iPhone) requires an internet connection.",
-          "As long as data has not been sent from your phone, it can be lost if the phone is lost or if the app’s data is cleared. Connect regularly.",
+          "The web version (computer, iPhone) requires an internet connection for the first opening and to send your data; depending on the browser, it may then open without internet.",
+          "As long as data has not been sent from your device, it can be lost if the device is lost or if the app’s or browser’s data is cleared. Connect regularly.",
         ],
       ],
     },
