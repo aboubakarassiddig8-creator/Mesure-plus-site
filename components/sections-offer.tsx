@@ -139,6 +139,7 @@ export function Pricing() {
               <span className="font-medium text-white/80">{unlimited.period}</span>
             </p>
             <p className="mt-2 font-semibold text-white/85 tabular-nums">{unlimited.alt}</p>
+            <p className="mt-1 text-sm font-semibold text-white/85 tabular-nums">{unlimited.welcome}</p>
             <Features items={unlimited.features} featured />
             <DownloadButton label={unlimited.cta} variant="white" className="mt-8 w-full" />
             <a href={WEB_APP_URL} className="mt-4 block text-center text-sm font-semibold text-white underline-offset-4 hover:underline">
