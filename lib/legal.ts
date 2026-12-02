@@ -5,16 +5,12 @@
 // ceux de la page d'accueil. Même principe : `LegalContent` est le type du
 // texte français, donc TypeScript refuse une clé anglaise manquante.
 //
-// PREMIER JET (décembre 2026), rédigé à partir du fonctionnement réel de
-// l'app. Tout ce qui n'est pas connu est marqué « [À COMPLÉTER : …] » (EN :
-// « [TO COMPLETE: …] ») et s'affiche surligné. Un juriste doit valider les
-// deux textes avant publication.
+// Version 1 (décembre 2026), rédigée à partir du fonctionnement réel de
+// l'app et des décisions du porteur du projet du 2026-12-02. Un point encore
+// inconnu peut être marqué « [À COMPLÉTER : …] » (EN : « [TO COMPLETE: …] ») :
+// il s'affiche alors surligné dans la page (voir TODO_PATTERN).
 
 import type { Lang } from "@/lib/content";
-
-/** Tant que `true`, un bandeau « Projet — à faire valider par un juriste »
- * s'affiche en haut des deux pages. Passer à `false` une fois validé. */
-export const LEGAL_DRAFT = true;
 
 export const PRIVACY_PATH = "/confidentialite";
 export const TERMS_PATH = "/conditions";
@@ -86,7 +82,7 @@ const privacyFr: LegalDoc = {
           "Respecter nos obligations légales, notamment comptables.",
         ],
         "Quand un paiement utilise le code promo d’un influenceur, nous l’enregistrons pour appliquer la remise et calculer la rémunération de cet influenceur. L’influenceur voit seulement des chiffres : jamais votre nom, votre email ni vos données.",
-        "[À COMPLÉTER : base légale de chaque traitement selon la loi n° 2024/017 (contrat, consentement, obligation légale, intérêt légitime), à faire confirmer par un juriste.]",
+        "Ces utilisations reposent sur : l’exécution du contrat qui nous lie (votre compte, les données de votre atelier, le paiement de l’abonnement) ; le respect d’une obligation légale (la conservation des pièces comptables) ; notre intérêt légitime (la sécurité du service, la prévention de la fraude et l’empreinte qui empêche de contourner le palier gratuit ou l’offre de Bienvenue, voir « Supprimer votre compte »).",
       ],
     },
     {
@@ -100,7 +96,7 @@ const privacyFr: LegalDoc = {
         ],
         "Nous faisons aussi appel à des prestataires, qui ne reçoivent que ce qui est nécessaire à leur rôle :",
         [
-          "Supabase : base de données, comptes, stockage des photos et fonctions du serveur. Les serveurs sont situés hors du Cameroun [À COMPLÉTER : pays ou région exacte de l’hébergement].",
+          "Supabase : base de données, comptes, stockage des photos et fonctions du serveur. Les serveurs sont situés hors du Cameroun, dans l’Union européenne (Irlande, région eu-west-1).",
           "K-Pay et SaSPay : services de paiement Mobile Money (numéro, montant, référence). Ils transmettent la demande à MTN Mobile Money ou Orange Money.",
           "Brevo : envoi des emails (codes de confirmation à 6 chiffres).",
           "Google : connexion avec Google. La version web charge aussi des éléments d’affichage depuis les serveurs de Google. Apple : connexion avec Apple, si cette option est proposée.",
@@ -114,17 +110,17 @@ const privacyFr: LegalDoc = {
       title: "Transfert des données hors du Cameroun",
       blocks: [
         "Plusieurs de nos prestataires (dont Supabase, qui garde la base de données) conservent les données sur des serveurs situés hors du Cameroun.",
-        "[À COMPLÉTER : autorisation préalable de l’Autorité de protection des données personnelles, ou autre fondement légal du transfert prévu par la loi n° 2024/017, avec sa référence. À faire vérifier par un juriste avant publication.]",
+        "Ce transfert est nécessaire pour fournir le service. Nous choisissons nos prestataires pour leurs garanties de sécurité, et le transfert est effectué dans le respect des conditions prévues par la loi n° 2024/017.",
       ],
     },
     {
       title: "Combien de temps nous gardons les données",
       blocks: [
         [
-          "Compte et données de l’atelier : tant que le compte existe. Après la suppression du compte : [À COMPLÉTER : délai d’effacement].",
-          "Clients et commandes que vous supprimez dans l’application : ils disparaissent de vos écrans, mais restent marqués « supprimés » sur nos serveurs, notamment pour la synchronisation entre appareils et pour le décompte du palier gratuit. [À COMPLÉTER : délai d’effacement définitif.]",
-          "Paiements et journal des actions de l’équipe : [À COMPLÉTER : durée de conservation, en tenant compte des obligations comptables].",
-          "Journaux techniques des serveurs : [À COMPLÉTER : durée de conservation].",
+          "Compte et données de l’atelier : tant que le compte existe. Après la suppression du compte : effacés définitivement 30 jours plus tard (voir « Supprimer votre compte »).",
+          "Clients et commandes que vous supprimez dans l’application : ils disparaissent de vos écrans, mais restent marqués « supprimés » sur nos serveurs, notamment pour la synchronisation entre appareils et pour le décompte du palier gratuit. Ils restent ainsi tant que le compte existe, puis sont effacés définitivement avec lui, 30 jours après sa suppression.",
+          "Paiements et journal des actions de l’équipe : 10 ans, car ce sont des pièces comptables (droit OHADA).",
+          "Journaux techniques des serveurs : 90 jours au plus.",
           "Données gardées sur votre appareil : jusqu’à ce que vous vous déconnectiez ou effaciez les données de l’application. Sur la version web, l’option « Ordinateur partagé » efface les données du navigateur à la déconnexion.",
         ],
       ],
@@ -140,29 +136,35 @@ const privacyFr: LegalDoc = {
           "Les photos partagées avec des employés sont gardées dans un espace privé.",
         ],
         "Aucun système n’est sans risque. Vous pouvez nous aider : gardez votre mot de passe pour vous, protégez votre téléphone par un code (vos données y sont gardées pour le hors-ligne) et, sur un ordinateur partagé, cochez « Ordinateur partagé » et déconnectez-vous en partant.",
-        "En cas de fuite de données : [À COMPLÉTER : procédure et délai d’information de l’Autorité et des personnes concernées prévus par la loi].",
+        "En cas de fuite de données, nous informons l’autorité compétente et les personnes concernées sans retard injustifié, dans les conditions prévues par la loi, en indiquant les mesures prises.",
       ],
     },
     {
       title: "Vos droits",
       blocks: [
         "Vous pouvez à tout moment demander à accéder à vos données, à les corriger, à les faire supprimer ou à vous opposer à leur utilisation, ainsi qu’exercer les autres droits prévus par la loi n° 2024/017. La plupart des informations se corrigent directement dans l’application.",
-        "Pour faire une demande : écrivez au support WhatsApp ou par email (voir « Contact »). Nous pourrons vous demander de confirmer que le compte est bien le vôtre, par exemple depuis l’adresse email du compte. Délai de réponse : [À COMPLÉTER : délai de réponse prévu par la loi].",
+        "Pour faire une demande : écrivez au support WhatsApp ou par email (voir « Contact »). Nous pourrons vous demander de confirmer que le compte est bien le vôtre, par exemple depuis l’adresse email du compte. Délai de réponse : 30 jours au plus.",
         "Si vous êtes client d’un atelier, adressez-vous d’abord à l’atelier, qui est responsable de vos données. Nous l’aiderons à répondre.",
-        "Vous pouvez aussi saisir l’autorité de contrôle : [À COMPLÉTER : nom exact et coordonnées de l’Autorité camerounaise de protection des données personnelles].",
+        "Vous pouvez aussi saisir l’autorité chargée de la protection des données personnelles prévue par la loi n° 2024/017.",
       ],
     },
     {
       title: "Supprimer votre compte",
       blocks: [
-        "L’application ne propose pas encore de bouton pour supprimer votre compte. Pour le faire, envoyez votre demande au support WhatsApp (+237 678 30 54 19 ou +237 655 37 02 62) ou par email, en indiquant l’adresse email du compte.",
-        "Après vérification, nous supprimons votre compte et les données de votre atelier (clients, mesures, commandes, photos) dans un délai de [À COMPLÉTER : délai]. Nous gardons seulement ce que la loi nous oblige à conserver, comme la trace des paiements.",
-        "La suppression est définitive : pensez à garder ce dont vous avez besoin avant de la demander. [À COMPLÉTER : remboursement ou non de la période d’abonnement restante.]",
+        "Vous pouvez supprimer votre compte depuis l’application (Réglages → « Supprimer mon compte »), ou en envoyant votre demande au support WhatsApp (+237 678 30 54 19 ou +237 655 37 02 62) ou par email, en indiquant l’adresse email du compte.",
+        "Avant : le propriétaire d’un atelier qui a des membres doit d’abord les retirer de l’atelier ; un influenceur doit d’abord retirer sa cagnotte.",
+        "Votre compte est désactivé tout de suite. Les données de votre atelier (clients, mesures, commandes, photos) sont effacées définitivement 30 jours plus tard. Pendant ces 30 jours, vous pouvez annuler la suppression en contactant le support.",
+        "Nous gardons seulement :",
+        [
+          "la trace des paiements, que la loi nous oblige à conserver (obligation comptable) ;",
+          "une empreinte illisible de votre adresse email, avec le nombre de clients déjà créés et le fait d’avoir déjà payé. Elle sert uniquement à empêcher de retrouver le palier gratuit ou l’offre de Bienvenue en recréant un compte avec la même adresse email.",
+        ],
+        "Après 30 jours, la suppression est définitive : pensez à garder ce dont vous avez besoin avant de la demander. La période d’abonnement restante n’est pas remboursée.",
       ],
     },
     {
       title: "Âge minimum",
-      blocks: ["Mesure Plus est un outil professionnel. Il est réservé aux personnes âgées d’au moins [À COMPLÉTER : âge minimum]."],
+      blocks: ["Mesure Plus est un outil professionnel. Il est réservé aux personnes âgées d’au moins 18 ans."],
     },
     {
       title: "Modifications de cette politique",
@@ -176,7 +178,7 @@ const privacyFr: LegalDoc = {
         [
           "Support WhatsApp : +237 678 30 54 19 ou +237 655 37 02 62.",
           "Email : hadimin367@gmail.com.",
-          "Courrier : Ngaoundéré, Cameroun [À COMPLÉTER : adresse postale complète].",
+          "Courrier : Ngaoundéré, Cameroun.",
         ],
       ],
     },
@@ -232,15 +234,15 @@ const termsFr: LegalDoc = {
       title: "L’abonnement personnel",
       blocks: [
         [
-          "Prix : 1 500 F CFA par mois (30 jours) ou 12 000 F CFA par an (365 jours). [À COMPLÉTER : taxes éventuelles.]",
+          "Prix : 1 500 F CFA par mois (30 jours) ou 12 000 F CFA par an (365 jours). Prix final, aucune taxe ajoutée.",
           "Paiement par MTN Mobile Money ou Orange Money, depuis l’application, par l’intermédiaire d’un service de paiement. Le prix à payer est calculé par nos serveurs et affiché avant le paiement ; c’est ce montant qui est demandé. Mesure Plus n’ajoute aucun frais.",
           "L’abonnement est activé quand le service de paiement a confirmé le paiement. Si une période est encore en cours, la nouvelle période s’ajoute à la fin.",
           "Il n’y a pas de reconduction automatique : à la fin de la période, l’abonnement s’arrête. Rien n’est prélevé sans votre action. Vous payez à nouveau si vous le souhaitez.",
           "Les paiements Mobile Money échouent parfois (réseau, solde). Un paiement échoué n’active rien et ne coûte rien ; vous pouvez réessayer. Si votre compte a été débité sans que l’abonnement soit activé, contactez le support avec la référence du paiement.",
           "Hors connexion, un abonné garde l’usage complet pendant 7 jours après la dernière vérification de son abonnement. Ensuite, la création de clients est bloquée jusqu’à la reconnexion.",
-          "Remboursement : [À COMPLÉTER : politique de remboursement et de rétractation].",
+          "Remboursement : un abonnement entamé n’est pas remboursé. Nous remboursons seulement en cas d’erreur prouvée (par exemple un double débit, ou un paiement débité mais jamais activé), sur demande au support.",
         ],
-        "Les comptes qui ont payé un abonnement avant le [À COMPLÉTER : date du passage à 1 500 / 12 000 F] gardent le tarif de 1 000 F par mois et 10 000 F par an, à vie (voir « Tarif à vie »).",
+        "Les comptes qui ont payé un abonnement avant le 2 décembre 2026 gardent le tarif de 1 000 F par mois et 10 000 F par an, à vie (voir « Tarif à vie »).",
         "Nous pouvons changer nos prix. Un changement ne touche jamais une période déjà payée et est annoncé dans l’application ou sur le site avant de s’appliquer.",
       ],
     },
@@ -302,7 +304,7 @@ const termsFr: LegalDoc = {
           "Vous envoyez le montant affiché par Mobile Money au numéro indiqué dans l’application, puis vous écrivez au support WhatsApp.",
           "L’abonnement est activé quand l’équipe a vérifié le SMS de réception sur son propre téléphone. Une capture d’écran ne suffit pas.",
           "Le montant reçu doit être au moins égal au prix affiché.",
-          "Délai d’activation : [À COMPLÉTER : délai annoncé].",
+          "Délai d’activation : en général quelques minutes ; au plus 24 h pour un paiement envoyé au support.",
           "N’envoyez jamais d’argent à un autre numéro qui se présenterait comme Mesure Plus.",
         ],
       ],
@@ -330,7 +332,7 @@ const termsFr: LegalDoc = {
     {
       title: "Suspension et fermeture d’un compte",
       blocks: [
-        "Nous pouvons suspendre ou fermer un compte qui ne respecte pas ces conditions, en cas de fraude ou de paiement frauduleux, ou si la loi l’exige. Quand c’est possible, nous vous prévenons et vous expliquons pourquoi. [À COMPLÉTER : préavis, possibilité de contester, sort de la période déjà payée.]",
+        "Nous pouvons suspendre ou fermer un compte qui ne respecte pas ces conditions, en cas de fraude ou de paiement frauduleux, ou si la loi l’exige. Nous vous envoyons alors un message par email avec le motif. Vous pouvez contester cette décision auprès du support dans les 15 jours. En cas de fraude, la période déjà payée n’est pas remboursée ; dans les autres cas, les jours restants sont remboursés.",
         "Vous pouvez arrêter d’utiliser Mesure Plus à tout moment et demander la suppression de votre compte (voir la politique de confidentialité).",
       ],
     },
@@ -346,7 +348,7 @@ const termsFr: LegalDoc = {
       blocks: [
         "Mesure Plus est un outil d’aide : vérifiez les mesures et les montants avant de couper un tissu ou d’encaisser un client.",
         "Nous ne sommes pas responsables des pertes causées par un téléphone perdu ou abîmé, des données jamais envoyées depuis un appareil resté hors connexion, d’une panne de réseau, d’un opérateur ou d’un service de paiement, ou d’une mauvaise utilisation du service.",
-        "[À COMPLÉTER : plafond éventuel de responsabilité, par exemple le montant payé sur les 12 derniers mois.] Rien dans ces conditions ne limite notre responsabilité quand la loi l’interdit.",
+        "Si notre responsabilité est engagée, elle est limitée au montant que vous nous avez payé au cours des 12 derniers mois. Rien dans ces conditions ne limite notre responsabilité quand la loi l’interdit.",
       ],
     },
     {
@@ -370,7 +372,7 @@ const termsFr: LegalDoc = {
     {
       title: "Droit applicable et litiges",
       blocks: [
-        "Ces conditions sont soumises au droit camerounais. En cas de désaccord, contactez d’abord le support : nous chercherons une solution à l’amiable. À défaut, le litige sera porté devant [À COMPLÉTER : tribunal compétent].",
+        "Ces conditions sont soumises au droit camerounais. En cas de désaccord, contactez d’abord le support : nous chercherons une solution à l’amiable. À défaut, le litige sera porté devant les tribunaux de Ngaoundéré.",
       ],
     },
     {
@@ -379,7 +381,7 @@ const termsFr: LegalDoc = {
         [
           "Support WhatsApp : +237 678 30 54 19 ou +237 655 37 02 62.",
           "Email : hadimin367@gmail.com.",
-          "Courrier : Ngaoundéré, Cameroun [À COMPLÉTER : adresse postale complète].",
+          "Courrier : Ngaoundéré, Cameroun.",
         ],
       ],
     },
@@ -388,7 +390,6 @@ const termsFr: LegalDoc = {
 
 const fr = {
   ui: {
-    draftBanner: "Projet — à faire valider par un juriste. Ce texte n’est pas encore en vigueur.",
     back: "Retour à l’accueil",
     langLabel: "Langue / Language",
     contents: "Sommaire",
@@ -463,7 +464,7 @@ const privacyEn: LegalDoc = {
           "To meet our legal obligations, including accounting.",
         ],
         "When a payment uses an influencer’s promo code, we record it to apply the discount and calculate that influencer’s reward. The influencer only sees figures: never your name, your email or your data.",
-        "[TO COMPLETE: legal basis of each processing under law No. 2024/017 (contract, consent, legal obligation, legitimate interest), to be confirmed by a lawyer.]",
+        "These uses are based on: the performance of the contract between us (your account, your workshop’s data, the subscription payment); compliance with a legal obligation (keeping accounting records); our legitimate interest (security of the service, fraud prevention and the fingerprint that prevents getting around the free tier or the Welcome offer, see “Deleting your account”).",
       ],
     },
     {
@@ -477,7 +478,7 @@ const privacyEn: LegalDoc = {
         ],
         "We also use service providers, who only receive what their role requires:",
         [
-          "Supabase: database, accounts, photo storage and server functions. The servers are located outside Cameroon [TO COMPLETE: exact hosting country or region].",
+          "Supabase: database, accounts, photo storage and server functions. The servers are located outside Cameroon, in the European Union (Ireland, eu-west-1 region).",
           "K-Pay and SaSPay: Mobile Money payment services (number, amount, reference). They pass the request on to MTN Mobile Money or Orange Money.",
           "Brevo: sending emails (6-digit confirmation codes).",
           "Google: Sign in with Google. The web version also loads display components from Google’s servers. Apple: Sign in with Apple, if this option is offered.",
@@ -491,17 +492,17 @@ const privacyEn: LegalDoc = {
       title: "Transfer of data outside Cameroon",
       blocks: [
         "Several of our providers (including Supabase, which holds the database) store data on servers located outside Cameroon.",
-        "[TO COMPLETE: prior authorisation from the Personal Data Protection Authority, or other legal basis for the transfer under law No. 2024/017, with its reference. To be checked by a lawyer before publication.]",
+        "This transfer is necessary to provide the service. We choose our providers for their security guarantees, and the transfer is carried out in compliance with the conditions set by law No. 2024/017.",
       ],
     },
     {
       title: "How long we keep data",
       blocks: [
         [
-          "Account and workshop data: as long as the account exists. After the account is deleted: [TO COMPLETE: deletion period].",
-          "Clients and orders you delete in the app: they disappear from your screens but stay marked as “deleted” on our servers, in particular for syncing between devices and for counting the free tier. [TO COMPLETE: final deletion period.]",
-          "Payments and the team’s action log: [TO COMPLETE: retention period, taking accounting obligations into account].",
-          "Server technical logs: [TO COMPLETE: retention period].",
+          "Account and workshop data: as long as the account exists. After the account is deleted: permanently erased 30 days later (see “Deleting your account”).",
+          "Clients and orders you delete in the app: they disappear from your screens but stay marked as “deleted” on our servers, in particular for syncing between devices and for counting the free tier. They stay that way as long as the account exists, then are permanently erased with it, 30 days after it is deleted.",
+          "Payments and the team’s action log: 10 years, because they are accounting records (OHADA law).",
+          "Server technical logs: 90 days at most.",
           "Data kept on your device: until you sign out or clear the app’s data. On the web version, the “Shared computer” option clears the browser data when you sign out.",
         ],
       ],
@@ -517,29 +518,35 @@ const privacyEn: LegalDoc = {
           "Photos shared with employees are kept in a private storage space.",
         ],
         "No system is risk-free. You can help: keep your password to yourself, protect your phone with a code (your data is kept there for offline use) and, on a shared computer, tick “Shared computer” and sign out when you leave.",
-        "In case of a data breach: [TO COMPLETE: procedure and deadline for informing the Authority and the people concerned, as required by law].",
+        "In case of a data breach, we inform the competent authority and the people concerned without undue delay, under the conditions set by law, stating the measures taken.",
       ],
     },
     {
       title: "Your rights",
       blocks: [
         "At any time, you can ask to access your data, correct it, have it deleted or object to its use, and exercise the other rights provided by law No. 2024/017. Most information can be corrected directly in the app.",
-        "To make a request: write to WhatsApp support or by email (see “Contact”). We may ask you to confirm that the account is yours, for example from the account’s email address. Response time: [TO COMPLETE: response time required by law].",
+        "To make a request: write to WhatsApp support or by email (see “Contact”). We may ask you to confirm that the account is yours, for example from the account’s email address. Response time: 30 days at most.",
         "If you are a client of a workshop, first contact the workshop, which is responsible for your data. We will help it respond.",
-        "You can also contact the supervisory authority: [TO COMPLETE: exact name and contact details of the Cameroonian Personal Data Protection Authority].",
+        "You can also contact the authority in charge of personal data protection provided for by law No. 2024/017.",
       ],
     },
     {
       title: "Deleting your account",
       blocks: [
-        "The app does not yet offer a button to delete your account. To do so, send your request to WhatsApp support (+237 678 30 54 19 or +237 655 37 02 62) or by email, stating the account’s email address.",
-        "After checking, we delete your account and your workshop’s data (clients, measurements, orders, photos) within [TO COMPLETE: period]. We only keep what the law requires us to keep, such as payment records.",
-        "Deletion is permanent: keep what you need before asking for it. [TO COMPLETE: whether or not the remaining subscription period is refunded.]",
+        "You can delete your account from the app (Settings → “Delete my account”), or by sending your request to WhatsApp support (+237 678 30 54 19 or +237 655 37 02 62) or by email, stating the account’s email address.",
+        "Before that: the owner of a workshop with members must first remove them from the workshop; an influencer must first withdraw their balance.",
+        "Your account is deactivated immediately. Your workshop’s data (clients, measurements, orders, photos) is permanently erased 30 days later. During these 30 days, you can cancel the deletion by contacting support.",
+        "We only keep:",
+        [
+          "payment records, which the law requires us to keep (accounting obligation);",
+          "an unreadable fingerprint of your email address, with the number of clients already created and whether you have already paid. It is only used to prevent getting the free tier or the Welcome offer again by creating a new account with the same email address.",
+        ],
+        "After 30 days, deletion is permanent: keep what you need before asking for it. The remaining subscription period is not refunded.",
       ],
     },
     {
       title: "Minimum age",
-      blocks: ["Mesure Plus is a professional tool. It is reserved for people aged at least [TO COMPLETE: minimum age]."],
+      blocks: ["Mesure Plus is a professional tool. It is reserved for people aged at least 18."],
     },
     {
       title: "Changes to this policy",
@@ -553,7 +560,7 @@ const privacyEn: LegalDoc = {
         [
           "WhatsApp support: +237 678 30 54 19 or +237 655 37 02 62.",
           "Email: hadimin367@gmail.com.",
-          "Mail: Ngaoundéré, Cameroon [TO COMPLETE: full postal address].",
+          "Mail: Ngaoundéré, Cameroon.",
         ],
       ],
     },
@@ -609,15 +616,15 @@ const termsEn: LegalDoc = {
       title: "The personal subscription",
       blocks: [
         [
-          "Price: 1,500 CFA francs per month (30 days) or 12,000 CFA francs per year (365 days). [TO COMPLETE: any applicable taxes.]",
+          "Price: 1,500 CFA francs per month (30 days) or 12,000 CFA francs per year (365 days). Final price, no tax added.",
           "Payment by MTN Mobile Money or Orange Money, from the app, through a payment service. The price to pay is calculated by our servers and shown before payment; that is the amount requested. Mesure Plus adds no fees.",
           "The subscription is activated once the payment service has confirmed the payment. If a period is still running, the new period is added at its end.",
           "There is no automatic renewal: at the end of the period, the subscription stops. Nothing is charged without your action. You pay again if you wish.",
           "Mobile Money payments sometimes fail (network, balance). A failed payment activates nothing and costs nothing; you can try again. If your account was charged but the subscription was not activated, contact support with the payment reference.",
           "Offline, a subscriber keeps full use for 7 days after the last check of their subscription. After that, creating clients is blocked until they reconnect.",
-          "Refunds: [TO COMPLETE: refund and withdrawal policy].",
+          "Refunds: a subscription period that has started is not refunded. We only refund in case of a proven error (for example a double charge, or a payment taken but never activated), on request to support.",
         ],
-        "Accounts that paid for a subscription before [TO COMPLETE: date of the switch to 1,500 / 12,000 F] keep the price of 1,000 F per month and 10,000 F per year, for life (see “Lifetime price”).",
+        "Accounts that paid for a subscription before 2 December 2026 keep the price of 1,000 F per month and 10,000 F per year, for life (see “Lifetime price”).",
         "We may change our prices. A change never affects a period already paid for and is announced in the app or on the website before it applies.",
       ],
     },
@@ -679,7 +686,7 @@ const termsEn: LegalDoc = {
           "You send the amount shown by Mobile Money to the number given in the app, then write to WhatsApp support.",
           "The subscription is activated once the team has checked the receipt SMS on its own phone. A screenshot is not enough.",
           "The amount received must be at least the price shown.",
-          "Activation time: [TO COMPLETE: announced time].",
+          "Activation time: usually a few minutes; at most 24 hours for a payment sent to support.",
           "Never send money to another number claiming to be Mesure Plus.",
         ],
       ],
@@ -707,7 +714,7 @@ const termsEn: LegalDoc = {
     {
       title: "Suspension and closure of an account",
       blocks: [
-        "We may suspend or close an account that does not respect these terms, in case of fraud or fraudulent payment, or if the law requires it. Where possible, we let you know and explain why. [TO COMPLETE: notice period, how to contest, what happens to the period already paid.]",
+        "We may suspend or close an account that does not respect these terms, in case of fraud or fraudulent payment, or if the law requires it. We then send you an email stating the reason. You can contest this decision with support within 15 days. In case of fraud, the period already paid is not refunded; in other cases, the remaining days are refunded.",
         "You can stop using Mesure Plus at any time and ask for your account to be deleted (see the privacy policy).",
       ],
     },
@@ -723,7 +730,7 @@ const termsEn: LegalDoc = {
       blocks: [
         "Mesure Plus is a helper tool: check measurements and amounts before cutting fabric or collecting payment from a client.",
         "We are not responsible for losses caused by a lost or damaged phone, data never sent from a device that stayed offline, a network, operator or payment service outage, or misuse of the service.",
-        "[TO COMPLETE: any liability cap, for example the amount paid over the last 12 months.] Nothing in these terms limits our liability where the law forbids it.",
+        "If we are liable, our liability is limited to the amount you paid us over the last 12 months. Nothing in these terms limits our liability where the law forbids it.",
       ],
     },
     {
@@ -747,7 +754,7 @@ const termsEn: LegalDoc = {
     {
       title: "Applicable law and disputes",
       blocks: [
-        "These terms are governed by Cameroonian law. In case of disagreement, first contact support: we will look for an amicable solution. Failing that, the dispute will be brought before [TO COMPLETE: competent court].",
+        "These terms are governed by Cameroonian law. In case of disagreement, first contact support: we will look for an amicable solution. Failing that, the dispute will be brought before the courts of Ngaoundéré.",
       ],
     },
     {
@@ -756,7 +763,7 @@ const termsEn: LegalDoc = {
         [
           "WhatsApp support: +237 678 30 54 19 or +237 655 37 02 62.",
           "Email: hadimin367@gmail.com.",
-          "Mail: Ngaoundéré, Cameroon [TO COMPLETE: full postal address].",
+          "Mail: Ngaoundéré, Cameroon.",
         ],
       ],
     },
@@ -765,7 +772,6 @@ const termsEn: LegalDoc = {
 
 const en: LegalContent = {
   ui: {
-    draftBanner: "Draft — to be reviewed by a lawyer. This text is not yet in force.",
     back: "Back to home",
     langLabel: "Langue / Language",
     contents: "Contents",

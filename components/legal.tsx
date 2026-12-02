@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { LEGAL_DRAFT, PRIVACY_PATH, TERMS_PATH, TODO_PATTERN, legal, type LegalBlock } from "@/lib/legal";
+import { PRIVACY_PATH, TERMS_PATH, TODO_PATTERN, legal, type LegalBlock } from "@/lib/legal";
 import { useLang } from "@/lib/i18n";
 
 type LegalKind = "privacy" | "terms";
@@ -67,12 +67,6 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
             {lang === "fr" ? "EN" : "FR"}
           </button>
         </header>
-
-        {LEGAL_DRAFT && (
-          <p role="note" className="rounded-[14px] border-2 border-dashed border-orange bg-orange-soft px-4 py-3 font-semibold text-orange">
-            {l.ui.draftBanner}
-          </p>
-        )}
 
         <section className="flex flex-col gap-3">
           <p className="text-sm font-bold tracking-wider text-blue-ink uppercase">{doc.version}</p>

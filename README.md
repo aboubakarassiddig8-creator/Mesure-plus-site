@@ -235,7 +235,7 @@ src.save('atelier.webp', 'WEBP', quality=82, method=6)
   écrire. C'est le seul lien mort de la page (`FOOTER_HREFS` dans
   `lib/content.ts`).
 - **« Contact WhatsApp »** est branché sur le numéro de support
-  (`237699386130`, celui de `AppConstants.supportWhatsAppNumber`).
+  (`237678305419`, le premier de `AppConstants.supportWhatsAppNumbers`).
 
 ## Ce qui a changé à la refonte (novembre 2026)
 
