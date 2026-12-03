@@ -7,7 +7,7 @@ import { PRIVACY_PATH, TERMS_PATH } from "@/lib/legal";
 export type Lang = "fr" | "en";
 
 /** Bump the file name here when a new APK ships (versioned name = no stale cache). */
-export const APK_URL = "/telechargements/mesure-plus-1.1.5-arm64.apk";
+export const APK_URL = "/telechargements/mesure-plus-1.1.7-arm64.apk";
 export const WEB_APP_URL = "https://app.mesureplus.com";
 export const WHATSAPP_URL = "https://wa.me/237678305419";
 export const SITE_URL = "https://mesureplus.com";
@@ -139,7 +139,7 @@ const fr = {
     downloadFor: "Télécharger pour",
     useOn: "Utiliser sur",
     computer: "Ordinateur",
-    apkMeta: "Android : fichier APK de 23 Mo, Android 6 ou plus récent",
+    apkMeta: "Android : fichier APK de 27 Mo, Android 6 ou plus récent",
     webMeta: "iPhone et ordinateur : dans le navigateur, sans rien installer",
   },
   footer: {
@@ -284,7 +284,7 @@ const en: Content = {
     downloadFor: "Download for",
     useOn: "Use on",
     computer: "Computer",
-    apkMeta: "Android: 23 MB APK file, Android 6 or newer",
+    apkMeta: "Android: 27 MB APK file, Android 6 or newer",
     webMeta: "iPhone and computer: in your browser, nothing to install",
   },
   footer: {
