@@ -16,6 +16,11 @@ export const INFLUENCER_SPACE_URL = "https://influenceur.mesureplus.com";
 /** Gros bouton du haut de page : ouvre directement le formulaire « Devenir influenceur ». */
 export const AFFILIATE_SIGNUP_URL = `${INFLUENCER_SPACE_URL}/#inscription`;
 
+/** Programme d'affiliation en pause (2026-12-26 : l'application est gratuite) : pas de bouton
+ * d'inscription, et la page /parrainage n'affiche plus de code. À remettre à `false` avec
+ * PROGRAM_PAUSED de l'espace influenceur. */
+export const AFFILIATE_PAUSED: boolean = true;
+
 /** Real app screens, rendered from the Flutter widgets (390 × 844 logical px). */
 export const SCREENS = {
   order: { w: 720, h: 1558 },
@@ -47,7 +52,7 @@ const fr = {
       desc: "Recommande l’appli avec ton code promo et touche une commission sur les abonnements payés avec ton code.",
       cta: "Je participe",
     },
-    reassure: ["Gratuit jusqu’à 2 clients", "Hors-ligne sur Android", "Sans carte bancaire"],
+    reassure: ["Gratuit, clients illimités", "Hors-ligne sur Android", "Sans carte bancaire"],
     phoneAlt: "Aperçu de l'application : fiche client avec ses mesures et le reste à payer",
     resteLabel: "Reste",
     resteVal: "5 000 F",
@@ -94,29 +99,19 @@ const fr = {
     eyebrow: "Pourquoi Mesure Plus",
     title: "Pensée pour les ateliers d’Afrique francophone",
     desc: "Une appli légère qui tourne sur les téléphones Android d’entrée de gamme, marche sans réseau et parle le langage des couturiers. Tu gagnes du temps et tu ne perds plus jamais un client.",
-    stats: ["Marche sans internet", "Léger sur Android", "Paiement Mobile Money / Orange Money"],
+    stats: ["Marche sans internet", "Léger sur Android", "Gratuit, clients illimités"],
     trust: "Tes données et celles de tes clients sont protégées.",
     photoAlt: "Atelier de couture",
     ordersAlt: "Liste des commandes dans Mesure Plus",
   },
   pricing: {
-    title: "Un tarif simple",
-    sub: "Commence gratuitement. Passe en illimité quand ton atelier grandit.",
+    title: "C’est gratuit",
+    sub: "Toutes les fonctions, pour tout ton atelier, sans limite de clients.",
     free: {
       name: "Gratuit",
       price: "0 F",
-      period: "pour toujours",
-      features: ["2 clients", "Toutes les fonctions", "Hors-ligne sur Android", "Facture WhatsApp"],
-      cta: "Télécharger",
-    },
-    unlimited: {
-      name: "Illimité",
-      price: "1 500 F",
-      period: "/mois",
-      alt: "ou 12 000 F/an",
-      welcome: "1 100 F le premier mois (offre de bienvenue)",
-      badge: "4 mois offerts",
-      features: ["Clients illimités", "Toutes les fonctions", "Paiement Mobile Money / Orange Money", "Support prioritaire"],
+      period: "sans abonnement",
+      features: ["Clients illimités", "Toutes les fonctions", "Équipe : jusqu’à 5 employés", "Hors-ligne sur Android", "Facture WhatsApp"],
       cta: "Télécharger",
     },
     planWeb: "ou utiliser sur ordinateur / iPhone",
@@ -125,7 +120,6 @@ const fr = {
     title: "Questions fréquentes",
     items: [
       { q: "Ça marche sans internet ?", a: "Oui, avec l’appli Android : tu enregistres clients, mesures et commandes hors-ligne, et tout se synchronise dès que le réseau revient. Sur ordinateur et sur iPhone, Mesure Plus s’utilise dans le navigateur : il faut alors une connexion Internet." },
-      { q: "Comment je paie l’abonnement ?", a: "Par Mobile Money ou Orange Money, directement depuis l’appli ou depuis le navigateur. 1 500 F par mois (1 100 F le premier mois avec l’offre de bienvenue) ou 12 000 F par an." },
       { q: "Ça marche sur mon téléphone ?", a: "Oui. Sur Android, installe l’appli : elle tourne même sur les modèles d’entrée de gamme. Sur iPhone, ouvre app.mesureplus.com dans Safari, sans rien installer." },
       { q: "Mes données sont-elles en sécurité ?", a: "Tes données et celles de tes clients sont sauvegardées et protégées. Toi seul y as accès." },
       { q: "Comment installer le fichier téléchargé ?", a: "Ouvre le fichier une fois le téléchargement terminé. Android va demander l’autorisation d’installer depuis cette source : accepte, puis appuie sur « Installer ». L’avertissement affiché est normal — il apparaît pour toute application qui ne vient pas du Play Store." },
@@ -161,7 +155,7 @@ const fr = {
     howTitle: "Comment profiter du code",
     steps: [
       "Installe Mesure Plus avec un des boutons ci-dessous.",
-      "Crée ton compte : c’est gratuit jusqu’à 2 clients.",
+      "Crée ton compte : c’est gratuit.",
       "Au moment de payer ton abonnement (écran Abonnement), tape ce code dans le champ « Code promo ».",
     ],
     note: "La réduction est calculée au moment du paiement, selon les conditions du code.",
@@ -192,7 +186,7 @@ const en: Content = {
       desc: "Recommend the app with your promo code and earn a commission on subscriptions paid with your code.",
       cta: "Join now",
     },
-    reassure: ["Free up to 2 clients", "Offline on Android", "No credit card"],
+    reassure: ["Free, unlimited clients", "Offline on Android", "No credit card"],
     phoneAlt: "App preview: client file with measurements and balance due",
     resteLabel: "Balance",
     resteVal: "5,000 F",
@@ -239,29 +233,19 @@ const en: Content = {
     eyebrow: "Why Mesure Plus",
     title: "Built for workshops across French-speaking Africa",
     desc: "A lightweight app that runs on entry-level Android phones, works with no network, and speaks tailors’ language. You save time and never lose a client again.",
-    stats: ["Works without internet", "Light on Android", "Mobile Money / Orange Money payment"],
+    stats: ["Works without internet", "Light on Android", "Free, unlimited clients"],
     trust: "Your data and your clients' data are protected.",
     photoAlt: "Tailoring workshop",
     ordersAlt: "Order list in Mesure Plus",
   },
   pricing: {
-    title: "Simple pricing",
-    sub: "Start free. Go unlimited when your workshop grows.",
+    title: "It’s free",
+    sub: "All features, for your whole workshop, with no client limit.",
     free: {
       name: "Free",
       price: "0 F",
-      period: "forever",
-      features: ["2 clients", "All features", "Offline on Android", "WhatsApp invoice"],
-      cta: "Download",
-    },
-    unlimited: {
-      name: "Unlimited",
-      price: "1,500 F",
-      period: "/month",
-      alt: "or 12,000 F/year",
-      welcome: "1,100 F for the first month (welcome offer)",
-      badge: "4 months free",
-      features: ["Unlimited clients", "All features", "Mobile Money / Orange Money payment", "Priority support"],
+      period: "no subscription",
+      features: ["Unlimited clients", "All features", "Team: up to 5 employees", "Offline on Android", "WhatsApp invoice"],
       cta: "Download",
     },
     planWeb: "or use on computer / iPhone",
@@ -270,7 +254,6 @@ const en: Content = {
     title: "Frequently asked questions",
     items: [
       { q: "Does it work without internet?", a: "Yes, with the Android app: you save clients, measurements and orders offline, and everything syncs as soon as the network returns. On a computer or an iPhone, Mesure Plus runs in the browser, so an internet connection is required." },
-      { q: "How do I pay for the subscription?", a: "By Mobile Money or Orange Money, directly from the app or from your browser. 1,500 F per month (1,100 F for the first month with the welcome offer) or 12,000 F per year." },
       { q: "Does it work on my phone?", a: "Yes. On Android, install the app: it runs even on entry-level models. On iPhone, open app.mesureplus.com in Safari, nothing to install." },
       { q: "Is my data safe?", a: "Your data and your clients' data are backed up and protected. Only you have access." },
       { q: "How do I install the downloaded file?", a: "Open the file once the download finishes. Android will ask permission to install from this source: accept, then tap “Install”. The warning shown is normal — it appears for any app that does not come from the Play Store." },
@@ -306,7 +289,7 @@ const en: Content = {
     howTitle: "How to use the code",
     steps: [
       "Install Mesure Plus with one of the buttons below.",
-      "Create your account: it’s free up to 2 clients.",
+      "Create your account: it’s free.",
       "When you pay for your subscription (Subscription screen), type this code in the “Promo code” field.",
     ],
     note: "The discount is calculated at payment time, according to the code’s terms.",

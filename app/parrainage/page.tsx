@@ -6,8 +6,8 @@ import { ReferralCard } from "@/components/referral";
 // le code reçu dans l'adresse et les boutons de téléchargement. Pas indexée :
 // une adresse par code, sans intérêt pour la recherche.
 export const metadata: Metadata = {
-  title: "Ton code promo Mesure Plus",
-  description: "Installe Mesure Plus et saisis ton code promo au moment de payer ton abonnement.",
+  title: "Découvre Mesure Plus",
+  description: "Installe Mesure Plus, l’appli gratuite qui remplace ton cahier de couture.",
   alternates: { canonical: "/parrainage" },
   robots: { index: false, follow: true },
 };

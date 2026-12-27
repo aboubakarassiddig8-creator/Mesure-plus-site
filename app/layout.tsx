@@ -10,7 +10,7 @@ const figtree = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-fig
 
 const title = "Mesure Plus — l'appli qui remplace ton cahier de couture";
 const description =
-  "Clients, mesures, commandes et reste à payer : tout est rangé dans ton téléphone, même sans connexion internet. Gratuit jusqu'à 2 clients.";
+  "Clients, mesures, commandes et reste à payer : tout est rangé dans ton téléphone, même sans connexion internet. Gratuit, clients illimités.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

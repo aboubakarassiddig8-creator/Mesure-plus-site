@@ -5,7 +5,7 @@ import { LegalPage } from "@/components/legal";
 // Texte dans lib/legal.ts.
 export const metadata: Metadata = {
   title: "Conditions d’utilisation — Mesure Plus",
-  description: "Règles d’utilisation de Mesure Plus : palier gratuit, abonnements, offre Entreprise, codes promo et paiements.",
+  description: "Règles d’utilisation de Mesure Plus : application gratuite, travail en équipe, abonnements déjà payés.",
   alternates: { canonical: "/conditions" },
 };
 

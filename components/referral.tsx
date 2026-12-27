@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { PlatformButtons } from "@/components/buttons";
-import { referralCodeFrom } from "@/lib/content";
+import { AFFILIATE_PAUSED, referralCodeFrom } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 
 type CopyState = "idle" | "copied" | "failed";
@@ -19,7 +19,9 @@ export function ReferralCard() {
   const { lang, setLang, t } = useLang();
   const r = t.referral;
   // null pendant la génération du fichier statique, puis le code de l'adresse.
-  const code = useSyncExternalStore(subscribeNothing, () => referralCodeFrom(window.location.search), () => null);
+  // Programme en pause : un code n'a plus d'effet, la page présente seulement l'appli.
+  const urlCode = useSyncExternalStore(subscribeNothing, () => referralCodeFrom(window.location.search), () => null);
+  const code = AFFILIATE_PAUSED ? null : urlCode;
   const [copy, setCopy] = useState<CopyState>("idle");
 
   async function copyCode() {

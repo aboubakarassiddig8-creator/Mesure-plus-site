@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Fragment } from "react";
 import { AffiliateButton, PlatformButtons } from "@/components/buttons";
+import { AFFILIATE_PAUSED } from "@/lib/content";
 import { CheckIcon, WifiOffIcon } from "@/components/icons";
 import { Phone } from "@/components/phone";
 import { Eyebrow } from "@/components/section-head";
@@ -208,9 +209,11 @@ export function Hero() {
             </ul>
           </motion.div>
 
-          <motion.div {...fade(0.75)} className="mt-6">
-            <AffiliateButton />
-          </motion.div>
+          {!AFFILIATE_PAUSED && (
+            <motion.div {...fade(0.75)} className="mt-6">
+              <AffiliateButton />
+            </motion.div>
+          )}
 
           <motion.ul {...fade(0.85)} className="mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-dashed border-ink/20 pt-5 text-[0.95rem] font-medium">
             {t.hero.reassure.map((r) => (

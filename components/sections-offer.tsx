@@ -65,7 +65,7 @@ export function Why() {
   );
 }
 
-/* ── Tarif: two garment hang tags on their strings ────────────────────── */
+/* ── Tarif: one garment hang tag on its string ────────────────────── */
 
 function HangTag({ featured, children, className }: { featured?: boolean; children: React.ReactNode; className?: string }) {
   const reduce = useReducedMotion();
@@ -107,47 +107,24 @@ function Features({ items, featured }: { items: string[]; featured?: boolean }) 
 
 export function Pricing() {
   const { t } = useLang();
-  const { free, unlimited, planWeb } = t.pricing;
+  const { free, planWeb } = t.pricing;
   return (
     <section id="pricing" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
       <SectionHead title={t.pricing.title} sub={t.pricing.sub} />
-      <div className="mx-auto mt-10 grid max-w-4xl items-start gap-8 md:grid-cols-2 md:gap-10">
-        <Reveal>
-          <HangTag className="md:-rotate-[1.5deg]">
-            <h3 className="type-h3">{free.name}</h3>
-            <p className="mt-4 flex items-baseline gap-2">
-              <span className="font-display text-6xl leading-none tabular-nums">{free.price}</span>
-              <span className="font-medium text-ink-2">{free.period}</span>
-            </p>
-            <Features items={free.features} />
-            <DownloadButton label={free.cta} variant="ghost" className="mt-8 w-full" />
-            <a href={WEB_APP_URL} className="mt-4 block text-center text-sm font-semibold text-blue-ink underline-offset-4 hover:underline">
-              {planWeb}
-            </a>
-          </HangTag>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <HangTag featured className="md:rotate-[1.5deg]">
-            <span className="absolute -top-6 -right-2 grid size-24 rotate-12 place-items-center rounded-full bg-paper p-2 text-center text-[0.8rem] leading-tight font-bold text-orange shadow-[0_10px_24px_-10px_rgb(0_0_0/0.5)]">
-              <span className="absolute inset-1.5 rounded-full border-[1.5px] border-dashed border-orange/60" />
-              {unlimited.badge}
-            </span>
-            <h3 className="type-h3">{unlimited.name}</h3>
-            <p className="mt-4 flex items-baseline gap-1.5">
-              <span className="font-display text-6xl leading-none tabular-nums">{unlimited.price}</span>
-              <span className="font-medium text-white/80">{unlimited.period}</span>
-            </p>
-            <p className="mt-2 font-semibold text-white/85 tabular-nums">{unlimited.alt}</p>
-            <p className="mt-1 text-sm font-semibold text-white/85 tabular-nums">{unlimited.welcome}</p>
-            <Features items={unlimited.features} featured />
-            <DownloadButton label={unlimited.cta} variant="white" className="mt-8 w-full" />
-            <a href={WEB_APP_URL} className="mt-4 block text-center text-sm font-semibold text-white underline-offset-4 hover:underline">
-              {planWeb}
-            </a>
-          </HangTag>
-        </Reveal>
-      </div>
+      <Reveal className="mx-auto mt-10 max-w-md">
+        <HangTag featured>
+          <h3 className="type-h3">{free.name}</h3>
+          <p className="mt-4 flex items-baseline gap-2">
+            <span className="font-display text-6xl leading-none tabular-nums">{free.price}</span>
+            <span className="font-medium text-white/80">{free.period}</span>
+          </p>
+          <Features items={free.features} featured />
+          <DownloadButton label={free.cta} variant="white" className="mt-8 w-full" />
+          <a href={WEB_APP_URL} className="mt-4 block text-center text-sm font-semibold text-white underline-offset-4 hover:underline">
+            {planWeb}
+          </a>
+        </HangTag>
+      </Reveal>
     </section>
   );
 }
